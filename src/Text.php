@@ -7,8 +7,6 @@ use Stringable;
 
 /**
  * Represents a text.
- *
- * @package Assegai\Console\Util
  */
 class Text implements Stringable
 {
@@ -27,9 +25,15 @@ class Text implements Stringable
    *
    * @return int The length of the text.
    */
-  public function length(): int
+  public function getLength(): int
   {
     return strlen($this->value);
+  }
+
+  /** @deprecated Use getLength() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function length(): int
+  {
+    return $this->getLength();
   }
 
   /**
@@ -38,22 +42,33 @@ class Text implements Stringable
    * @param int $index The index of the character.
    * @return string|null The character at the specified index.
    */
-  public function charAt(int $index): ?string
+  public function getCharacterAt(int $index): ?string
   {
     return $this->value[$index] ?? null;
+  }
+
+  /** @deprecated Use getCharacterAt() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function charAt(int $index): ?string
+  {
+    return $this->getCharacterAt($index);
   }
 
   /**
    * Returns the substring of the text.
    *
-   * @param Text|string $text The text to get the substring from.
    * @param int $offset The offset. Default is 0.
    * @param int|null $length The length. Default is null.
    * @return string
    */
-  public function substring(Text|string $text, int $offset = 0, ?int $length = null): string
+  public function getSubstring(int $offset = 0, ?int $length = null): string
   {
     return substr($this->value, $offset, $length);
+  }
+
+  /** @deprecated Use getSubstring() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function substring(Text|string $text, int $offset = 0, ?int $length = null): string
+  {
+    return $this->getSubstring($offset, $length);
   }
 
   /**
@@ -115,9 +130,15 @@ class Text implements Stringable
    * @param int $offset The offset. Default is 0.
    * @return false|int The index of the text, or false if not found.
    */
-  public function indexOf(Text|string $text, int $offset = 0): false|int
+  public function getIndexOf(Text|string $text, int $offset = 0): false|int
   {
     return strpos($this->value, $text, $offset);
+  }
+
+  /** @deprecated Use getIndexOf() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function indexOf(Text|string $text, int $offset = 0): false|int
+  {
+    return $this->getIndexOf($text, $offset);
   }
 
   /**
@@ -127,9 +148,15 @@ class Text implements Stringable
    * @param int $offset The offset. Default is 0.
    * @return false|int The last index of the text. False if not found.
    */
-  public function lastIndexOf(Text|string $text, int $offset = 0): false|int
+  public function getLastIndexOf(Text|string $text, int $offset = 0): false|int
   {
     return strripos($this->value, $text, $offset);
+  }
+
+  /** @deprecated Use getLastIndexOf() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function lastIndexOf(Text|string $text, int $offset = 0): false|int
+  {
+    return $this->getLastIndexOf($text, $offset);
   }
 
   /**
@@ -159,7 +186,7 @@ class Text implements Stringable
    * @param string $input The camel case string.
    * @return string The snake case string.
    */
-  public static function camelCaseToSnakeCase(string $input): string
+  public static function convertCamelCaseToSnakeCase(string $input): string
   {
     $length = strlen($input);
     $word = '';
@@ -184,13 +211,19 @@ class Text implements Stringable
     return strtolower($output);
   }
 
+  /** @deprecated Use convertCamelCaseToSnakeCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function camelCaseToSnakeCase(string $input): string
+  {
+    return self::convertCamelCaseToSnakeCase($input);
+  }
+
   /**
    * Converts a snake case string to camel case.
    *
    * @param string $input The snake case string.
    * @return string The camel case string.
    */
-  public static function snakeCaseToCamelCase(string $input): string
+  public static function convertSnakeCaseToCamelCase(string $input): string
   {
     $replacement = str_replace('_', ' ', $input);
     $buffer = ucwords($replacement);
@@ -199,17 +232,29 @@ class Text implements Stringable
     return lcfirst($output);
   }
 
+  /** @deprecated Use convertSnakeCaseToCamelCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function snakeCaseToCamelCase(string $input): string
+  {
+    return self::convertSnakeCaseToCamelCase($input);
+  }
+
   /**
    * Converts a camel case string to snake case.
    *
    * @param string $input The camel case string.
    * @return string The snake case string.
    */
+  public static function convertPascalCaseToSnakeCase(string $input): string
+  {
+    $output = self::convertPascalCaseToCamelCase(input: $input);
+
+    return self::convertCamelCaseToSnakeCase(input: $output);
+  }
+
+  /** @deprecated Use convertPascalCaseToSnakeCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
   public static function pascalCaseToSnakeCase(string $input): string
   {
-    $output = self::pascalCaseToCamelCase(input: $input);
-
-    return self::camelCaseToSnakeCase(input: $output);
+    return self::convertPascalCaseToSnakeCase($input);
   }
 
   /**
@@ -218,7 +263,7 @@ class Text implements Stringable
    * @param string $input The snake case string.
    * @return string The pascal case string.
    */
-  public static function snakeCaseToPascalCase(string $input): string
+  public static function convertSnakeCaseToPascalCase(string $input): string
   {
     $tokens = explode('_', $input);
 
@@ -229,15 +274,27 @@ class Text implements Stringable
     return implode($output);
   }
 
+  /** @deprecated Use convertSnakeCaseToPascalCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function snakeCaseToPascalCase(string $input): string
+  {
+    return self::convertSnakeCaseToPascalCase($input);
+  }
+
   /**
    * Converts a camel case string to pascal case.
    *
    * @param string $input The camel case string.
    * @return string The pascal case string.
    */
-  public static function pascalCaseToCamelCase(string $input): string
+  public static function convertPascalCaseToCamelCase(string $input): string
   {
     return lcfirst($input);
+  }
+
+  /** @deprecated Use convertPascalCaseToCamelCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function pascalCaseToCamelCase(string $input): string
+  {
+    return self::convertPascalCaseToCamelCase($input);
   }
 
   /**
@@ -246,9 +303,15 @@ class Text implements Stringable
    * @param string $input The pascal case string.
    * @return string The snake case string.
    */
-  public static function camelCaseToPascalCase(string $input): string
+  public static function convertCamelCaseToPascalCase(string $input): string
   {
     return ucfirst($input);
+  }
+
+  /** @deprecated Use convertCamelCaseToPascalCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function camelCaseToPascalCase(string $input): string
+  {
+    return self::convertCamelCaseToPascalCase($input);
   }
 
   /**
@@ -257,9 +320,15 @@ class Text implements Stringable
    * @param string $input The camel case string.
    * @return string The kebab case string.
    */
-  public static function kebabToSnakeCase(string $input): string
+  public static function convertKebabCaseToSnakeCase(string $input): string
   {
     return str_replace('-', '_', $input);
+  }
+
+  /** @deprecated Use convertKebabCaseToSnakeCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function kebabToSnakeCase(string $input): string
+  {
+    return self::convertKebabCaseToSnakeCase($input);
   }
 
   /**
@@ -268,7 +337,7 @@ class Text implements Stringable
    * @param string $input The kebab case string.
    * @return string The camel case string.
    */
-  public static function kebabToCamelCase(string $input): string
+  public static function convertKebabCaseToCamelCase(string $input): string
   {
     $tokens = explode('-', $input);
     $output = '';
@@ -287,15 +356,27 @@ class Text implements Stringable
     return $output;
   }
 
+  /** @deprecated Use convertKebabCaseToCamelCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function kebabToCamelCase(string $input): string
+  {
+    return self::convertKebabCaseToCamelCase($input);
+  }
+
   /**
    * Converts a kebab case string to pascal case.
    *
    * @param string $input The kebab case string.
    * @return string The pascal case string.
    */
+  public static function convertKebabCaseToPascalCase(string $input): string
+  {
+    return ucfirst(self::convertKebabCaseToCamelCase($input));
+  }
+
+  /** @deprecated Use convertKebabCaseToPascalCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
   public static function kebabToPascal(string $input): string
   {
-    return ucfirst(self::kebabToCamelCase($input));
+    return self::convertKebabCaseToPascalCase($input);
   }
 
   /**
@@ -303,7 +384,7 @@ class Text implements Stringable
    *
    * @return string The kebab case of the text.
    */
-  public function kebabCase(): string
+  public function convertToKebabCase(): string
   {
     $tokens = preg_split('/[\W_]/', $this->value);
     if (false === $tokens)
@@ -321,12 +402,18 @@ class Text implements Stringable
     return implode('-', $output);
   }
 
+  /** @deprecated Use convertToKebabCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function kebabCase(): string
+  {
+    return $this->convertToKebabCase();
+  }
+
   /**
    * Returns the snake case of the word.
    *
    * @return string The snake case of the word.
    */
-  public function snakeCase(): string
+  public function convertToSnakeCase(): string
   {
     $tokens = preg_split('/\W/', $this->value);
     if (false === $tokens)
@@ -344,11 +431,23 @@ class Text implements Stringable
     return implode('_', $output);
   }
 
+  /** @deprecated Use convertToSnakeCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function snakeCase(): string
+  {
+    return $this->convertToSnakeCase();
+  }
+
   /**
    * Returns the pascal case of the word.
    *
    * @return string The pascal case of the word.
    */
+  public function convertToPascalCase(): string
+  {
+    return $this->pascalCase();
+  }
+
+  /** @deprecated Use convertToPascalCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
   public function pascalCase(): string
   {
     $tokens = preg_split('/[\W_]/', $this->value);
@@ -371,7 +470,7 @@ class Text implements Stringable
    *
    * @return string
    */
-  public function titleCase(): string
+  public function convertToTitleCase(): string
   {
     $tokens = preg_split('/[\W_]/', $this->value);
     if (false === $tokens)
@@ -388,14 +487,26 @@ class Text implements Stringable
     return implode(' ', $output);
   }
 
+  /** @deprecated Use convertToTitleCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function titleCase(): string
+  {
+    return $this->convertToTitleCase();
+  }
+
   /**
    * Returns the camel case of the word.
    *
    * @return string The camel case of the word.
    */
+  public function convertToCamelCase(): string
+  {
+    return lcfirst($this->convertToPascalCase());
+  }
+
+  /** @deprecated Use convertToCamelCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
   public function camelCase(): string
   {
-    return lcfirst($this->pascalCase());
+    return $this->convertToCamelCase();
   }
 
   /**
@@ -403,7 +514,7 @@ class Text implements Stringable
    *
    * @return string The sentence case of the word.
    */
-  public function sentenceCase(): string
+  public function convertToSentenceCase(): string
   {
     $tokens = preg_split('/[!.?]/', $this->value);
     if (false === $tokens)
@@ -419,6 +530,12 @@ class Text implements Stringable
 
     $output = implode(' ', $output);
     return ucfirst($output);
+  }
+
+  /** @deprecated Use convertToSentenceCase() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public function sentenceCase(): string
+  {
+    return $this->convertToSentenceCase();
   }
 
   /**

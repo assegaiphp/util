@@ -8,27 +8,17 @@ namespace Assegai\Util;
 class ArrayUtil
 {
     /**
-     * Checks if a value is in an array.
-     *
-     * @param mixed $needle The value to search for.
-     * @param array $haystack The array to search in.
-     * @return bool True if the value is in the array, false otherwise.
+     * Checks whether the array contains the value using a loose comparison.
      */
-    public static function inArray(mixed $needle, array $haystack): bool
+    public static function contains(mixed $needle, array $haystack): bool
     {
       return in_array($needle, $haystack);
     }
 
-    /**
-     * Checks if a value is in an array. This is an alias for inArray.
-     *
-     * @param mixed $needle The value to search for.
-     * @param array $haystack The array to search in.
-     * @return bool True if the value is in the array, false otherwise.
-     */
-    public static function contains(mixed $needle, array $haystack): bool
+    /** @deprecated Use contains() instead. Scheduled for removal in Assegai Util 0.13.0. */
+    public static function inArray(mixed $needle, array $haystack): bool
     {
-      return self::inArray($needle, $haystack);
+      return self::contains($needle, $haystack);
     }
 
     /**

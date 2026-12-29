@@ -34,19 +34,31 @@ class Path
    * @param string $path The path to get the last part from.
    * @return string The last part of the path.
    */
-  public static function basename(string $path): string
+  public static function getBasename(string $path): string
   {
     return basename($path);
   }
 
+  /** @deprecated Use getBasename() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function basename(string $path): string
+  {
+    return self::getBasename($path);
+  }
+
   /**
-   * Returns the delimiter specified for the platform.
+   * Returns the platform separator between directory names.
    *
    * @return string The delimiter.
    */
-  public static function delimiter(): string
+  public static function getDirectorySeparator(): string
   {
     return DIRECTORY_SEPARATOR;
+  }
+
+  /** @deprecated Use getDirectorySeparator() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function delimiter(): string
+  {
+    return self::getDirectorySeparator();
   }
 
   /**
@@ -55,9 +67,15 @@ class Path
    * @param string $path The path to get the directory name from.
    * @return string The directory name.
    */
-  public static function dirname(string $path): string
+  public static function getDirectoryName(string $path): string
   {
     return dirname($path);
+  }
+
+  /** @deprecated Use getDirectoryName() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function dirname(string $path): string
+  {
+    return self::getDirectoryName($path);
   }
 
   /**
@@ -66,9 +84,15 @@ class Path
    * @param string $path The path to get the extension from.
    * @return string The extension.
    */
-  public static function extension(string $path): string
+  public static function getExtension(string $path): string
   {
     return pathinfo($path, PATHINFO_EXTENSION);
+  }
+
+  /** @deprecated Use getExtension() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function extension(string $path): string
+  {
+    return self::getExtension($path);
   }
 
   /**
@@ -152,12 +176,12 @@ class Path
   {
     # Trim leading and trailing spaces and normalize slashes
     $path = trim($path);
-    $path = str_replace(['\\', '/'], self::delimiter(), $path);
+    $path = str_replace(['\\', '/'], self::getDirectorySeparator(), $path);
 
     # Check for special cases
     if ($path === '..' || $path === '../')
     {
-      return self::dirname(self::getCurrentWorkingDirectory());
+      return self::getDirectoryName(self::getCurrentWorkingDirectory());
     }
     else if ($path === '.' || $path === './')
     {
@@ -165,7 +189,7 @@ class Path
     }
 
     # Split the path into parts
-    $parts = explode(self::delimiter(), $path);
+    $parts = explode(self::getDirectorySeparator(), $path);
     $normalizedParts = [];
 
     foreach ($parts as $part)
@@ -188,7 +212,7 @@ class Path
     # Ensure the path starts with the correct separator for the platform
     if (str_starts_with($path, '/') || str_starts_with($path, '\\'))
     {
-      $normalizedPath = self::delimiter() . $normalizedPath;
+      $normalizedPath = self::getDirectorySeparator() . $normalizedPath;
     }
 
     # Remove double slashes
@@ -228,10 +252,16 @@ class Path
    * @param string $path The path to convert.
    * @return SplFileInfo The converted path.
    */
-  public static function posix(string $path): SplFileInfo
+  public static function createPosixFileInfo(string $path): SplFileInfo
   {
     $normalizePath = self::normalize($path);
     return new SplFileInfo($normalizePath);
+  }
+
+  /** @deprecated Use createPosixFileInfo() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function posix(string $path): SplFileInfo
+  {
+    return self::createPosixFileInfo($path);
   }
 
   /**
@@ -241,13 +271,13 @@ class Path
    * @param string $to The path to end at.
    * @return string The relative path.
    */
-  public static function relative(string $from, string $to): string
+  public static function getRelativePath(string $from, string $to): string
   {
     $from = substr(self::resolve($from), 1);
     $to = substr(self::resolve($to), 1);
 
-    $fromParts = array_trim(explode(self::delimiter(), $from));
-    $toParts = array_trim(explode(self::delimiter(), $to));
+    $fromParts = array_trim(explode(self::getDirectorySeparator(), $from));
+    $toParts = array_trim(explode(self::getDirectorySeparator(), $to));
 
     $totalFromParts = count($fromParts);
     $totalToParts = count($toParts);
@@ -273,7 +303,13 @@ class Path
     $outputTail = array_slice($toParts, $samePartsLength);
     $outputParts = array_merge($outputParts, $outputTail);
 
-    return join(self::delimiter(), $outputParts);
+    return join(self::getDirectorySeparator(), $outputParts);
+  }
+
+  /** @deprecated Use getRelativePath() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function relative(string $from, string $to): string
+  {
+    return self::getRelativePath($from, $to);
   }
 
   /**
@@ -339,13 +375,19 @@ class Path
   }
 
   /**
-   * Returns the segment separator specified for the platform.
+   * Returns the separator between entries in a path list.
    *
-   * @return string The segment separator.
+   * @return string The path list separator.
    */
-  public static function sep(): string
+  public static function getPathSeparator(): string
   {
     return PATH_SEPARATOR;
+  }
+
+  /** @deprecated Use getPathSeparator() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function sep(): string
+  {
+    return self::getPathSeparator();
   }
 
   /**
@@ -354,8 +396,14 @@ class Path
    * @param string $path The path to convert.
    * @return string The converted path.
    */
-  public static function windows(string $path): string
+  public static function convertToWindowsPath(string $path): string
   {
     return str_replace(DIRECTORY_SEPARATOR, '\\', $path);
+  }
+
+  /** @deprecated Use convertToWindowsPath() instead. Scheduled for removal in Assegai Util 0.13.0. */
+  public static function windows(string $path): string
+  {
+    return self::convertToWindowsPath($path);
   }
 }
