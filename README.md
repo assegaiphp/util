@@ -40,6 +40,45 @@ if (ArrayUtil::contains(3, $values)) {
 
 The package also exposes `Text` and `Path` helpers plus shared naming functions loaded through Composer.
 
+## Updating method calls
+
+The deprecated names remain callable through 0.12.x and are scheduled for
+removal in 0.13.0. Update your calls by hand. For `getSubstring()`, pass only
+the offset and optional length. For example, `(new Text('Blue sky'))->getSubstring(5)`
+returns `'sky'`. The old `substring()` method ignored its first argument.
+
+| Class | Deprecated | Replacement |
+| --- | --- | --- |
+| `Path` | `basename()` | `getBasename()` |
+| `Path` | `dirname()` | `getDirectoryName()` |
+| `Path` | `extension()` | `getExtension()` |
+| `Path` | `delimiter()` | `getDirectorySeparator()` |
+| `Path` | `sep()` | `getPathSeparator()` |
+| `Path` | `posix()` | `createPosixFileInfo()` |
+| `Path` | `windows()` | `convertToWindowsPath()` |
+| `Path` | `relative()` | `getRelativePath()` |
+| `Text` | `length()` | `getLength()` |
+| `Text` | `charAt()` | `getCharacterAt()` |
+| `Text` | `substring()` | `getSubstring()` |
+| `Text` | `indexOf()` | `getIndexOf()` |
+| `Text` | `lastIndexOf()` | `getLastIndexOf()` |
+| `Text` | `camelCaseToSnakeCase()` | `convertCamelCaseToSnakeCase()` |
+| `Text` | `snakeCaseToCamelCase()` | `convertSnakeCaseToCamelCase()` |
+| `Text` | `pascalCaseToSnakeCase()` | `convertPascalCaseToSnakeCase()` |
+| `Text` | `snakeCaseToPascalCase()` | `convertSnakeCaseToPascalCase()` |
+| `Text` | `pascalCaseToCamelCase()` | `convertPascalCaseToCamelCase()` |
+| `Text` | `camelCaseToPascalCase()` | `convertCamelCaseToPascalCase()` |
+| `Text` | `kebabToSnakeCase()` | `convertKebabCaseToSnakeCase()` |
+| `Text` | `kebabToCamelCase()` | `convertKebabCaseToCamelCase()` |
+| `Text` | `kebabToPascal()` | `convertKebabCaseToPascalCase()` |
+| `Text` | `kebabCase()` | `convertToKebabCase()` |
+| `Text` | `snakeCase()` | `convertToSnakeCase()` |
+| `Text` | `pascalCase()` | `convertToPascalCase()` |
+| `Text` | `titleCase()` | `convertToTitleCase()` |
+| `Text` | `camelCase()` | `convertToCamelCase()` |
+| `Text` | `sentenceCase()` | `convertToSentenceCase()` |
+| `ArrayUtil` | `inArray()` | `contains()` |
+
 ## Contributing
 
 For contribution and pull request conventions, see [Commit and PR Guidelines](./docs/commit-and-pr-guidelines.md).
